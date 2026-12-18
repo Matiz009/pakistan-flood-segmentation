@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan Flood Segmentation — Sentinel-1 U-Net</title>
+<meta name="description" content="Sentinel-1 flood-water segmentation with a U-Net trained on Sen1Floods11 with Pakistan held out, tested on Pakistan floods.">
+<style>
+  :root{--ink:#14212b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f6f8f9;--card:#fff;--blue:#1f5fa8;--deep:#0f2f4f;--accent:#2b8cbe}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--blue)}
+  header{background:linear-gradient(135deg,var(--deep),#1d4f7d 60%,var(--accent));color:#fff;padding:60px 24px 56px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+  h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:10px 0 14px;max-width:800px}
+  header p{max-width:720px;font-size:17px;opacity:.92;margin:0}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;background:#fff;color:var(--deep)}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+  section{padding:40px 0 6px}
+  h2{font-size:23px;margin:0 0 14px;color:var(--deep)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
+  ol.steps{margin:0;padding-left:20px} ol.steps li{margin:6px 0}
+  .done{color:#1a7f37;font-weight:600} .next{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  figure{margin:0} figure img{width:100%;height:auto;display:block;border-radius:6px}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  footer{color:var(--muted);font-size:13px;padding:36px 0 48px;border-top:1px solid var(--line);margin-top:36px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Deep learning · Sentinel-1 SAR · Work in progress</div>
+    <h1>Can a flood model trained elsewhere map Pakistan's floods?</h1>
+    <p>A U-Net trained on Sen1Floods11 with every Pakistan chip held out, then tested on Pakistan: the Sen1Floods11 Pakistan chips, the 2022 Sindh floods and the 2025 Swat flash flood.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/Matiz009/pakistan-flood-segmentation">Code on GitHub</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Progress</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>Data</b>: Sen1Floods11 split with Pakistan held out, chips checked, normalisation from training chips only. <span class="done">Done</span></li>
+        <li><b>Pakistan test scenes</b>: Sindh 2022 (reference: Copernicus EMS EMSR629/631) and Swat 2025 (reference: UNOSAT). <span class="next">Next</span></li>
+        <li><b>Training</b>: U-Net with a ResNet-34 encoder on VV/VH, with an Otsu threshold as the baseline. <span class="next">To do</span></li>
+        <li><b>Evaluation</b>: IoU, F1, precision and recall on every test set, plus failure analysis. <span class="next">To do</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Data split</h2>
+    <div class="card">
+      <table>
+        <tr><th>Split</th><th style="text-align:right">Chips</th><th style="text-align:right">Water, % of labelled pixels</th></tr>
+        <tr><td>Train</td><td class="n">236</td><td class="n">9.8</td></tr>
+        <tr><td>Validation</td><td class="n">83</td><td class="n">11.3</td></tr>
+        <tr><td>Test</td><td class="n">84</td><td class="n">12.2</td></tr>
+        <tr><td>Bolivia (held-out event)</td><td class="n">15</td><td class="n">15.9</td></tr>
+        <tr><td><b>Pakistan (held out)</b></td><td class="n"><b>28</b></td><td class="n"><b>7.5</b></td></tr>
+      </table>
+      <p style="margin-bottom:0;color:var(--muted)">The official split had Pakistan chips in train (16), validation (6) and test (6). All 28 were moved to a separate test set, so the model never sees Pakistan during training or model selection.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>First finding: Pakistan's water looks different to the radar</h2>
+    <div class="card">
+      <figure>
+        <img src="assets/water_vv_hist.png" alt="Histogram of VV backscatter for pixels labelled water: training events and Pakistan; both show two peaks, and Pakistan's are about 2 to 3 dB brighter">
+        <figcaption>VV backscatter of pixels labelled water. Pakistan's water sits about 2–3 dB brighter than the training events'. 43 % of labelled-water pixels in training, and 52 % in Pakistan, are above −15 dB, where radar does not see open water; the labels were drawn on Sentinel-2, so timing and flooded vegetation likely explain this. It caps what any Sentinel-1 model can score.</figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <figure>
+        <img src="assets/data_samples.jpg" alt="Four Sentinel-1 chips with VV, VH and hand labels: Ghana, India and two from Pakistan">
+        <figcaption>Sample chips: VV and VH backscatter with the hand label (blue = water, grey = no data). The lower Pakistan chip is labelled 67 % water but is mostly not dark in radar.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    Mati ul Rehman · Data: Sen1Floods11 (Bonafilia et al., 2020, CVPR Workshops) ·
+    <a href="https://github.com/Matiz009">github.com/Matiz009</a>
+  </footer>
+</main>
+</body>
+</html>
