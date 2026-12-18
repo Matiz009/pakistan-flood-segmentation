@@ -1,0 +1,15 @@
+{
+  "run_date": "2026-12-18",
+  "chips_on_disk": 446,
+  "official_counts": {"train": 252, "valid": 89, "test": 90, "bolivia": 15},
+  "final_counts": {"train": 236, "valid": 83, "test": 84, "bolivia": 15, "test_pakistan": 28},
+  "pakistan_moved_from": {"train": 16, "valid": 6, "test": 6},
+  "chip_problems": 0,
+  "grid_offset_px_max": 0.0,
+  "s1_no_data_share_pct": 2.15,
+  "chips_with_some_s1_no_data": 46,
+  "worst_chip_s1_no_data_pct": 100.0,
+  "norm_stats_train": {"mean_db": [-10.396, -17.173], "std_db": [4.0482, 4.7546]},
+  "water_fraction_of_valid": {"train": 0.0983, "valid": 0.1125, "test": 0.122, "bolivia": 0.1586, "test_pakistan": 0.075},
+  "labelled_water_with_vv_above_minus15db_pct": {"train_60_random_chips": 43, "test_pakistan_all_chips": 52}
+}
