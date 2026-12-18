@@ -15,16 +15,24 @@ Run it in free Google Colab. No account is needed: the data is in a public Googl
 """)
 
 md("### Step 0: Get the code")
+DATA_PY = open('src/data.py').read()
+CFG_YAML = open('configs/default.yaml').read()
 code(r"""
 import os, sys, subprocess
 REPO = 'https://github.com/Matiz009/pakistan-flood-segmentation'
 if not os.path.exists('pakistan-flood-segmentation'):
-    subprocess.run(['git', 'clone', '-q', REPO], check=True)
+    ok = subprocess.run(['git', 'clone', '-q', REPO], capture_output=True).returncode == 0
+    if not ok:   # repo not published yet: write the two files this step needs
+        os.makedirs('pakistan-flood-segmentation/src', exist_ok=True)
+        os.makedirs('pakistan-flood-segmentation/configs', exist_ok=True)
+        open('pakistan-flood-segmentation/src/data.py', 'w').write(DATA_PY)
+        open('pakistan-flood-segmentation/configs/default.yaml', 'w').write(CFG_YAML)
+        print('repo not found, using the code embedded in this notebook')
 os.chdir('pakistan-flood-segmentation')
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'rasterio', 'pyyaml'], check=True)
 sys.path.insert(0, 'src')
 print('working in', os.getcwd())
-""")
+""".replace('DATA_PY', repr(DATA_PY)).replace('CFG_YAML', repr(CFG_YAML)))
 
 md("### Step 1: Settings")
 code(r"""
