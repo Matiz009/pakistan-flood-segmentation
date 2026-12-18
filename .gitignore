@@ -1,0 +1,6 @@
+data/
+checkpoints/
+*.pth
+*.part
+__pycache__/
+.ipynb_checkpoints/

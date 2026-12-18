@@ -1,0 +1,23 @@
+# pakistan-flood-segmentation: default settings
+data:
+  root: data/sen1floods11            # local copy of the hand-labelled subset
+  bucket: sen1floods11               # public Google Cloud Storage bucket
+  version: v1.1
+  layers: [S1Hand, LabelHand, JRCWaterHand]
+  holdout_event: Pakistan            # removed from train/val, tested on its own
+  chip_size: 512
+  clip_db: [-50.0, 5.0]              # dB range kept before normalising (VV, VH)
+
+train:
+  encoder: resnet34
+  in_channels: 2                     # VV, VH
+  batch_size: 8
+  epochs: 60
+  lr: 0.0003
+  weight_decay: 0.0001
+  dice_weight: 0.5                   # loss = dice_weight * Dice + (1 - dice_weight) * BCE
+  pos_weight: auto                   # BCE weight for water; auto = non-water / water in train
+  seed: 42
+
+results:
+  dir: results
