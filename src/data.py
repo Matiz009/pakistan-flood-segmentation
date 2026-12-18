@@ -152,10 +152,10 @@ def paths(root, key):
 
 
 def read_s1(path, clip_db=(-50.0, 5.0)):
-    """(2, H, W) float32 VV/VH in dB; NaN and +-inf set to the lower clip value (no return = no signal)."""
+    """(2, H, W) float32 VV/VH in dB, clipped to clip_db. Pixels without data stay NaN (+-inf becomes NaN)."""
     with rasterio.open(path) as src:
         a = src.read().astype(np.float32)
-    a = np.where(np.isfinite(a), a, clip_db[0])
+    a[~np.isfinite(a)] = np.nan
     return np.clip(a, *clip_db)
 
 
@@ -168,13 +168,14 @@ def read_label(path):
 
 
 def norm_stats(root, keys, clip_db=(-50.0, 5.0)):
-    """Per-band mean and std over all pixels of the given chips (use the training chips only)."""
-    n, s, ss = 0, np.zeros(2), np.zeros(2)
+    """Per-band mean and std over pixels with data in the given chips (use the training chips only)."""
+    n, s, ss = np.zeros(2), np.zeros(2), np.zeros(2)
     for k in keys:
         a = read_s1(paths(root, k)['S1Hand'], clip_db).reshape(2, -1).astype(np.float64)
-        n += a.shape[1]
-        s += a.sum(1)
-        ss += (a ** 2).sum(1)
+        ok = np.isfinite(a)
+        n += ok.sum(1)
+        s += np.where(ok, a, 0).sum(1)
+        ss += np.where(ok, a ** 2, 0).sum(1)
     mean = s / n
     std = np.sqrt(ss / n - mean ** 2)
     return {'mean': mean.round(4).tolist(), 'std': std.round(4).tolist(), 'bands': ['VV', 'VH'], 'clip_db': list(clip_db)}
@@ -194,9 +195,15 @@ def label_stats(root, keys):
     return c
 
 
-def check_chips(root, keys, size=512):
-    """Shape, band count, CRS and NaN checks; returns a list of problems (empty = all good)."""
-    problems = []
+def check_chips(root, keys, size=512, tol_px=0.01):
+    """Shape, band count, grid and NaN checks.
+
+    Returns (problems, info). Grids count as the same when the CRS matches and the S1 and label
+    transforms differ by less than tol_px of a pixel (COG writers round coordinates slightly
+    differently, so exact equality is too strict). info holds the largest grid offset per chip, in
+    pixels, and the share of S1 pixels without data.
+    """
+    problems, info = [], {'grid_offset_px': {}, 's1_nan_fraction': {}}
     for k in keys:
         p = paths(root, k)
         gone = [layer for layer in ('S1Hand', 'LabelHand') if not os.path.exists(p[layer])]
@@ -208,9 +215,18 @@ def check_chips(root, keys, size=512):
                 problems.append(f'{k}: S1Hand has {a.count} bands')
             if (a.height, a.width) != (size, size) or (b.height, b.width) != (size, size):
                 problems.append(f'{k}: size S1 {a.height}x{a.width}, label {b.height}x{b.width}')
-            if a.transform != b.transform:
-                problems.append(f'{k}: S1 and label grids differ')
-    return problems
+            ta, tb = a.transform, b.transform
+            px = max(abs(ta.a), abs(ta.e))
+            off = max(abs(ta.c - tb.c), abs(ta.f - tb.f)) / px
+            scale = max(abs(ta.a - tb.a) / abs(ta.a), abs(ta.e - tb.e) / abs(ta.e))
+            info['grid_offset_px'][k] = off
+            if a.crs != b.crs:
+                problems.append(f'{k}: CRS differs ({a.crs} vs {b.crs})')
+            if off > tol_px or scale * size > tol_px:
+                problems.append(f'{k}: S1 and label grids differ by {off:.3f} px (scale {scale:.1e})')
+            s1 = a.read()
+            info['s1_nan_fraction'][k] = float((~np.isfinite(s1)).any(0).mean())
+    return problems, info
 
 
 # --------------------------------------------------------------------------- dataset
@@ -236,6 +252,9 @@ class Sen1Floods11(Dataset):
         p = paths(self.root, self.keys[i])
         x = (read_s1(p['S1Hand'], self.clip_db) - self.mean) / self.std
         y = read_label(p['LabelHand'])
+        nodata = ~np.isfinite(x).all(0)
+        x[:, nodata] = 0.0                 # = the training mean after normalisation
+        y[nodata] = -1                     # no radar data: not scored, not learned
         if self.augment:
             if random.random() < 0.5:
                 x, y = x[:, :, ::-1], y[:, ::-1]

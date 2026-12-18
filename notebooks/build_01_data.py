@@ -78,10 +78,14 @@ for e, c in table.items():
 md("### Step 4: Check every chip")
 code(r"""
 all_keys = sorted({k for v in splits.values() for k in v})
-problems = D.check_chips(ROOT, all_keys, CFG['data']['chip_size'])
+problems, info = D.check_chips(ROOT, all_keys, CFG['data']['chip_size'])
+off = np.array(list(info['grid_offset_px'].values()))
+nan = np.array(list(info['s1_nan_fraction'].values()))
 print(f'{len(all_keys)} chips checked, {len(problems)} problems')
 for p in problems[:20]:
     print(' ', p)
+print(f'S1 vs label grid offset (pixels): median {np.median(off):.2e}, max {off.max():.2e}')
+print(f'S1 pixels without data: {100 * nan.mean():.2f} % on average; {int((nan > 0).sum())} chips have some, worst {100 * nan.max():.1f} %')
 """)
 
 md(r"""
@@ -94,7 +98,8 @@ labels = {s: D.label_stats(ROOT, v) for s, v in splits.items()}
 print('normalisation (train):', stats)
 for s, v in labels.items():
     print(f'{s:15s} {v}')
-summary = {'report': report, 'events': table, 'norm_stats': stats, 'labels': labels, 'problems': problems}
+summary = {'report': report, 'events': table, 'norm_stats': stats, 'labels': labels, 'problems': problems,
+           'grid_offset_px_max': float(off.max()), 's1_nan_fraction_mean': float(nan.mean())}
 D.save_json(summary, f'{RES}/data_summary.json')
 D.save_json(stats, f'{RES}/norm_stats.json')
 """)
@@ -125,12 +130,22 @@ for i, k in enumerate(pick):
         a.set_xticks([]); a.set_yticks([])
 fig.tight_layout(); fig.savefig(f'{RES}/figures/data_samples.png', dpi=130); plt.show()
 
-vv = {s: np.concatenate([D.read_s1(D.paths(ROOT, k)['S1Hand'], CLIP)[0][D.read_label(D.paths(ROOT, k)['LabelHand']) == 1]
-                         for k in v[:40]]) for s, v in (('train', splits['train']), (f'test_{HOLD.lower()}', pk))}
+def water_vv(keys):
+    out = []
+    for k in keys:
+        p = D.paths(ROOT, k)
+        v = D.read_s1(p['S1Hand'], CLIP)[0][D.read_label(p['LabelHand']) == 1]
+        out.append(v[np.isfinite(v)])
+    return np.concatenate(out)
+rng = np.random.default_rng(0)
+sample = list(rng.choice(splits['train'], size=min(60, len(splits['train'])), replace=False))   # all events, not just the first
+vv = {'train (60 random chips)': water_vv(sample), f'test_{HOLD.lower()} (all chips)': water_vv(pk)}
+for s, v in vv.items():
+    print(f'{s:28s} water pixels with VV above -15 dB: {100 * (v > -15).mean():.0f} %')
 fig, a = plt.subplots(figsize=(7, 3.5))
 for s, v in vv.items():
-    a.hist(v, bins=80, range=(-40, 5), density=True, histtype='step', lw=1.5, label=f'{s} water pixels')
-a.set_xlabel('VV (dB)'); a.legend(frameon=False); a.set_title('Water backscatter: training events vs Pakistan')
+    a.hist(v, bins=80, range=(-40, 5), density=True, histtype='step', lw=1.5, label=s)
+a.set_xlabel('VV (dB) of pixels labelled water'); a.legend(frameon=False); a.set_title('Water backscatter: training events vs Pakistan')
 fig.tight_layout(); fig.savefig(f'{RES}/figures/water_vv_hist.png', dpi=130); plt.show()
 """)
 
@@ -149,6 +164,7 @@ code(r"""
 pkey = f'test_{HOLD.lower()}'
 print('chips:', report['chips_on_disk'], '| final split sizes:', report['final_counts'])
 print(f'{HOLD} chips moved out of:', report['holdout_moved_from'], '-> test set of', len(splits[pkey]))
+print('grid offset max (px):', f'{off.max():.2e}', '| S1 no-data share:', f'{100 * nan.mean():.2f} %')
 print('problems:', len(problems), '| not in any split:', len(report['not_in_any_split']),
       '| missing on disk:', len(report['in_split_but_missing_on_disk']))
 print('train normalisation mean/std (dB):', stats['mean'], stats['std'])
