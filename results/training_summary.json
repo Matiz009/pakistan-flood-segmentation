@@ -1,0 +1,108 @@
+{
+  "scored_on": "valid chips only; test sets not opened",
+  "settings": {
+    "encoder": "resnet34",
+    "in_channels": 2,
+    "batch_size": 8,
+    "epochs": 60,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "dice_weight": 0.5,
+    "pos_weight": "auto",
+    "seed": 42
+  },
+  "pos_weight": 9.17,
+  "epochs_run": 60,
+  "best_epoch": 58,
+  "probability_cut": 0.795,
+  "unet_valid_cut_0.5": {
+    "iou": 0.6607,
+    "f1": 0.7957,
+    "precision": 0.7342,
+    "recall": 0.8684,
+    "tp": 1868979,
+    "fp": 676581,
+    "fn": 283324,
+    "tn": 16336635
+  },
+  "unet_valid_chosen_cut": {
+    "iou": 0.6893,
+    "f1": 0.8161,
+    "precision": 0.8284,
+    "recall": 0.8041,
+    "tp": 1730617,
+    "fp": 358426,
+    "fn": 421686,
+    "tn": 16654790
+  },
+  "baselines_valid": {
+    "Otsu, one threshold, VV": {
+      "threshold_db": -12.4,
+      "iou": 0.3088,
+      "f1": 0.4718,
+      "precision": 0.3468,
+      "recall": 0.7376,
+      "tp": 1587638,
+      "fp": 2989814,
+      "fn": 564665,
+      "tn": 14023402
+    },
+    "Otsu, per chip, VV": {
+      "threshold_db": "per chip",
+      "iou": 0.188,
+      "f1": 0.3165,
+      "precision": 0.203,
+      "recall": 0.7184,
+      "tp": 1546125,
+      "fp": 6070925,
+      "fn": 606178,
+      "tn": 10942291
+    },
+    "Best train threshold, VV": {
+      "threshold_db": -16.7,
+      "iou": 0.4662,
+      "f1": 0.636,
+      "precision": 0.7726,
+      "recall": 0.5404,
+      "tp": 1163122,
+      "fp": 342332,
+      "fn": 989181,
+      "tn": 16670884
+    },
+    "Otsu, one threshold, VH": {
+      "threshold_db": -20.7,
+      "iou": 0.4444,
+      "f1": 0.6153,
+      "precision": 0.51,
+      "recall": 0.7754,
+      "tp": 1668910,
+      "fp": 1603185,
+      "fn": 483393,
+      "tn": 15410031
+    },
+    "Otsu, per chip, VH": {
+      "threshold_db": "per chip",
+      "iou": 0.2089,
+      "f1": 0.3457,
+      "precision": 0.2264,
+      "recall": 0.7304,
+      "tp": 1572146,
+      "fp": 5372172,
+      "fn": 580157,
+      "tn": 11641044
+    },
+    "Best train threshold, VH": {
+      "threshold_db": -23.5,
+      "iou": 0.5045,
+      "f1": 0.6707,
+      "precision": 0.7288,
+      "recall": 0.6211,
+      "tp": 1336809,
+      "fp": 497367,
+      "fn": 815494,
+      "tn": 16515849
+    }
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130"
+}
