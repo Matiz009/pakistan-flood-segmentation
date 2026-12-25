@@ -35,9 +35,9 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">Deep learning · Sentinel-1 SAR · Work in progress</div>
+    <div class="eyebrow">Deep learning · Sentinel-1 SAR</div>
     <h1>Can a flood model trained elsewhere map Pakistan's floods?</h1>
-    <p>A U-Net trained on Sen1Floods11 with every Pakistan chip held out, then tested on Pakistan: the Sen1Floods11 Pakistan chips, the 2022 Sindh floods and the 2025 Swat flash flood.</p>
+    <p>A U-Net trained on Sen1Floods11 with every Pakistan chip held out, then tested on Pakistan. Its score drops from IoU 0.71 on the normal test chips to 0.38 on Pakistan, but it still beats simple radar thresholds there.</p>
     <div class="btns">
       <a class="btn" href="https://github.com/Matiz009/pakistan-flood-segmentation">Code on GitHub</a>
     </div>
@@ -45,13 +45,36 @@
 </header>
 <main class="wrap">
   <section>
+    <h2>Result: it works, but much less well in Pakistan</h2>
+    <div class="card">
+      <figure>
+        <img src="assets/test_scores.png" alt="Bar chart of IoU. Test: U-Net 0.71, threshold 0.58. Bolivia: 0.56 and 0.54. Pakistan: 0.38 and 0.20">
+        <figcaption>IoU measures the overlap between the predicted and the labelled water; 1 is perfect. The grey bar is the threshold that did best on the validation chips. On Pakistan the U-Net's precision is 49 % and its recall 62 %. In Bolivia another simple method, Otsu on VH, scores 0.66 and beats the U-Net.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why Pakistan is harder</h2>
+    <div class="card">
+      <figure>
+        <img src="assets/two_chips.png" alt="Two Pakistan chips, each with a satellite photo, VV, VH and the U-Net's errors">
+        <figcaption><b>Top: dry ground that looks like water.</b> The false alarms (orange) follow pale, sandy-looking ground that is very dark in the radar. <b>Bottom: water that looks like land.</b> The missed water (pink) is about as bright in the radar as the dry land around it. This chip holds 60 % of all the water missed in Pakistan.</figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <p style="margin:0">The U-Net finds 90 % of the dark water in Pakistan, but only 36 % of the bright water. A different probability cut would not help: even the best one gives an IoU of 0.38. This is one training run and 28 chips, so the exact Pakistan score is uncertain (95 % range 0.21 to 0.50).</p>
+    </div>
+  </section>
+
+  <section>
     <h2>Progress</h2>
     <div class="card">
       <ol class="steps">
         <li><b>Data</b>: Sen1Floods11 split with Pakistan held out, chips checked, normalisation from training chips only. <span class="done">Done</span></li>
-        <li><b>Pakistan test scenes</b>: Sindh 2022 (reference: Copernicus EMS EMSR629/631) and Swat 2025 (reference: UNOSAT). <span class="next">Next</span></li>
-        <li><b>Training</b>: U-Net with a ResNet-34 encoder on VV/VH, with an Otsu threshold as the baseline. <span class="next">To do</span></li>
-        <li><b>Evaluation</b>: IoU, F1, precision and recall on every test set, plus failure analysis. <span class="next">To do</span></li>
+        <li><b>Training</b>: U-Net with a ResNet-34 encoder on VV/VH, with simple thresholds as the baseline. <span class="done">Done</span></li>
+        <li><b>Evaluation</b>: IoU, F1, precision and recall on the test, Bolivia and Pakistan chips, plus failure analysis. <span class="done">Done</span></li>
+        <li><b>Full Pakistan scenes</b>: Sindh 2022 (reference: Copernicus EMS EMSR629/631) and Swat 2025 (reference: UNOSAT). <span class="next">Next</span></li>
       </ol>
     </div>
   </section>

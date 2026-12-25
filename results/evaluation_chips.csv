@@ -1,0 +1,255 @@
+set,chip,method,tp,fp,fn,tn
+test,Ghana_1078550,U-Net,51,2,1356,260735
+test,Ghana_141271,U-Net,0,0,1636,260508
+test,Ghana_167233,U-Net,0,0,0,262144
+test,Ghana_313799,U-Net,3328,324,11605,229207
+test,Ghana_319168,U-Net,31961,3443,7560,128660
+test,Ghana_359826,U-Net,1740,389,1756,258259
+test,Ghana_406026,U-Net,3794,456,511,257383
+test,Ghana_53713,U-Net,0,0,0,262144
+test,Ghana_83483,U-Net,0,0,0,0
+test,Ghana_866994,U-Net,72727,10506,33244,1034
+test,Ghana_97059,U-Net,0,382,0,27012
+test,India_1018327,U-Net,22810,2844,13839,222649
+test,India_399883,U-Net,127341,30875,8951,94952
+test,India_44475,U-Net,0,16,0,260159
+test,India_570384,U-Net,9184,5137,5364,222315
+test,India_591317,U-Net,110902,15623,3137,116387
+test,India_592446,U-Net,5183,1807,3861,213504
+test,India_631692,U-Net,178,90,624,261252
+test,India_747992,U-Net,21042,2684,96280,142081
+test,India_772630,U-Net,0,0,1345,153987
+test,India_79637,U-Net,775,2673,4390,254306
+test,India_80221,U-Net,113348,15619,1158,21668
+test,India_828067,U-Net,4589,1471,2405,174655
+test,India_900498,U-Net,107742,22473,16211,115566
+test,India_952728,U-Net,2187,6499,3661,176369
+test,Mekong_1443339,U-Net,186969,11915,5814,57437
+test,Mekong_254910,U-Net,57,11977,78,193383
+test,Mekong_333434,U-Net,1935,4872,1349,194977
+test,Mekong_382276,U-Net,9726,769,82,251534
+test,Mekong_424793,U-Net,2937,2362,1066,252122
+test,Mekong_45934,U-Net,68,43,228,261520
+test,Nigeria_22088,U-Net,58,7,112,209324
+test,Nigeria_225131,U-Net,14,0,1117,240124
+test,Nigeria_417184,U-Net,1239,4418,145,44333
+test,Nigeria_812045,U-Net,117925,8163,1658,108838
+test,Paraguay_1029191,U-Net,48932,4246,1404,199355
+test,Paraguay_232281,U-Net,21988,16809,7416,215178
+test,Paraguay_271769,U-Net,1981,752,632,258779
+test,Paraguay_280900,U-Net,4645,1128,1940,254429
+test,Paraguay_34417,U-Net,0,0,0,0
+test,Paraguay_40936,U-Net,0,2133,0,213198
+test,Paraguay_511199,U-Net,9121,12583,2423,238017
+test,Paraguay_59731,U-Net,2692,1359,78,251527
+test,Paraguay_651904,U-Net,22573,3071,4583,231917
+test,Paraguay_683296,U-Net,5632,792,1777,251377
+test,Paraguay_790830,U-Net,31141,2062,806,227190
+test,Paraguay_80102,U-Net,0,0,22,262121
+test,Paraguay_868895,U-Net,8180,4341,7607,155337
+test,Paraguay_913449,U-Net,4301,3796,1216,252831
+test,Somalia_166342,U-Net,0,0,12,220565
+test,Somalia_322855,U-Net,42985,15817,1752,194490
+test,Somalia_60129,U-Net,1,17,676,221622
+test,Somalia_685158,U-Net,11739,4610,13515,154308
+test,Somalia_699062,U-Net,26,0,3264,199919
+test,Somalia_94102,U-Net,9156,626,3538,228040
+test,Spain_5650136,U-Net,101828,11379,2379,56010
+test,Spain_6095801,U-Net,13559,11896,9177,227430
+test,Spain_6860600,U-Net,101,101,145,261622
+test,Spain_7370579,U-Net,53810,16419,16225,175591
+test,Spain_7387658,U-Net,142645,30657,10361,78394
+test,Spain_7558720,U-Net,765,3496,1372,256351
+test,Sri-Lanka_1049830,U-Net,2354,6639,223,181017
+test,Sri-Lanka_117737,U-Net,1718,10900,5013,244513
+test,Sri-Lanka_377277,U-Net,6370,8160,2233,242625
+test,Sri-Lanka_450918,U-Net,190,39,4087,94810
+test,Sri-Lanka_534068,U-Net,257066,1203,202,3673
+test,Sri-Lanka_649970,U-Net,11632,21378,5711,222134
+test,Sri-Lanka_713926,U-Net,79425,4791,1081,176807
+test,Sri-Lanka_849649,U-Net,1619,468,273,215847
+test,Sri-Lanka_922192,U-Net,922,7801,108,230952
+test,USA_1049586,U-Net,1214,225,908,259714
+test,USA_350244,U-Net,318,104,967,260731
+test,USA_430764,U-Net,7000,2274,8439,244424
+test,USA_504150,U-Net,880,224,2382,258640
+test,USA_519181,U-Net,948,356,1204,259619
+test,USA_527077,U-Net,862,217,784,260264
+test,USA_595451,U-Net,16973,31917,3558,209688
+test,USA_66511,U-Net,722,384,2005,259025
+test,USA_670826,U-Net,343,129,2667,258993
+test,USA_67102,U-Net,8911,3004,580,249596
+test,USA_758178,U-Net,577,797,1040,259719
+test,USA_778194,U-Net,1543,377,2295,257855
+test,USA_905409,U-Net,42903,1547,1564,216085
+test,USA_933610,U-Net,2503,492,1320,257712
+test,Ghana_1078550,"Best train threshold, VH",68,530,1339,260207
+test,Ghana_141271,"Best train threshold, VH",31,513,1605,259995
+test,Ghana_167233,"Best train threshold, VH",0,236,0,261908
+test,Ghana_313799,"Best train threshold, VH",517,45,14416,229486
+test,Ghana_319168,"Best train threshold, VH",14562,788,24959,131315
+test,Ghana_359826,"Best train threshold, VH",1156,944,2340,257704
+test,Ghana_406026,"Best train threshold, VH",3602,2543,703,255296
+test,Ghana_53713,"Best train threshold, VH",0,986,0,261158
+test,Ghana_83483,"Best train threshold, VH",0,0,0,0
+test,Ghana_866994,"Best train threshold, VH",65907,10404,40064,1136
+test,Ghana_97059,"Best train threshold, VH",0,218,0,27176
+test,India_1018327,"Best train threshold, VH",10175,1365,26474,224128
+test,India_399883,"Best train threshold, VH",101933,17914,34359,107913
+test,India_44475,"Best train threshold, VH",0,329,0,259846
+test,India_570384,"Best train threshold, VH",4580,1719,9968,225733
+test,India_591317,"Best train threshold, VH",95762,6280,18277,125730
+test,India_592446,"Best train threshold, VH",2989,1189,6055,214122
+test,India_631692,"Best train threshold, VH",21,104,781,261238
+test,India_747992,"Best train threshold, VH",35955,3835,81367,140930
+test,India_772630,"Best train threshold, VH",39,2955,1306,151032
+test,India_79637,"Best train threshold, VH",462,2849,4703,254130
+test,India_80221,"Best train threshold, VH",107911,12833,6595,24454
+test,India_828067,"Best train threshold, VH",1673,602,5321,175524
+test,India_900498,"Best train threshold, VH",88978,13862,34975,124177
+test,India_952728,"Best train threshold, VH",663,1869,5185,180999
+test,Mekong_1443339,"Best train threshold, VH",149225,561,43558,68791
+test,Mekong_254910,"Best train threshold, VH",16,4918,119,200442
+test,Mekong_333434,"Best train threshold, VH",426,1034,2858,198815
+test,Mekong_382276,"Best train threshold, VH",6810,34,2998,252269
+test,Mekong_424793,"Best train threshold, VH",1362,401,2641,254083
+test,Mekong_45934,"Best train threshold, VH",27,44,269,261519
+test,Nigeria_22088,"Best train threshold, VH",65,3432,105,205899
+test,Nigeria_225131,"Best train threshold, VH",74,296,1057,239828
+test,Nigeria_417184,"Best train threshold, VH",931,3545,453,45206
+test,Nigeria_812045,"Best train threshold, VH",94012,3432,25571,113569
+test,Paraguay_1029191,"Best train threshold, VH",44773,678,5563,202923
+test,Paraguay_232281,"Best train threshold, VH",17058,13460,12346,218527
+test,Paraguay_271769,"Best train threshold, VH",1025,48083,1588,211448
+test,Paraguay_280900,"Best train threshold, VH",1903,2975,4682,252582
+test,Paraguay_34417,"Best train threshold, VH",0,0,0,0
+test,Paraguay_40936,"Best train threshold, VH",0,19732,0,195599
+test,Paraguay_511199,"Best train threshold, VH",3531,1461,8013,249139
+test,Paraguay_59731,"Best train threshold, VH",2398,1071,372,251815
+test,Paraguay_651904,"Best train threshold, VH",21041,3710,6115,231278
+test,Paraguay_683296,"Best train threshold, VH",5399,536,2010,251633
+test,Paraguay_790830,"Best train threshold, VH",29471,541,2476,228711
+test,Paraguay_80102,"Best train threshold, VH",1,1155,21,260966
+test,Paraguay_868895,"Best train threshold, VH",7009,3339,8778,156339
+test,Paraguay_913449,"Best train threshold, VH",1572,2970,3945,253657
+test,Somalia_166342,"Best train threshold, VH",0,7958,12,212607
+test,Somalia_322855,"Best train threshold, VH",18217,1653,26520,208654
+test,Somalia_60129,"Best train threshold, VH",116,11789,561,209850
+test,Somalia_685158,"Best train threshold, VH",8725,5539,16529,153379
+test,Somalia_699062,"Best train threshold, VH",754,4752,2536,195167
+test,Somalia_94102,"Best train threshold, VH",5128,9089,7566,219577
+test,Spain_5650136,"Best train threshold, VH",92798,4409,11409,62980
+test,Spain_6095801,"Best train threshold, VH",9538,13439,13198,225887
+test,Spain_6860600,"Best train threshold, VH",98,5694,148,256029
+test,Spain_7370579,"Best train threshold, VH",42678,9664,27357,182346
+test,Spain_7387658,"Best train threshold, VH",112082,7841,40924,101210
+test,Spain_7558720,"Best train threshold, VH",548,8861,1589,250986
+test,Sri-Lanka_1049830,"Best train threshold, VH",1428,3150,1149,184506
+test,Sri-Lanka_117737,"Best train threshold, VH",1876,10120,4855,245293
+test,Sri-Lanka_377277,"Best train threshold, VH",3637,2147,4966,248638
+test,Sri-Lanka_450918,"Best train threshold, VH",24,262,4253,94587
+test,Sri-Lanka_534068,"Best train threshold, VH",221286,531,35982,4345
+test,Sri-Lanka_649970,"Best train threshold, VH",2754,3125,14589,240387
+test,Sri-Lanka_713926,"Best train threshold, VH",65968,10003,14538,171595
+test,Sri-Lanka_849649,"Best train threshold, VH",640,132,1252,216183
+test,Sri-Lanka_922192,"Best train threshold, VH",476,1851,554,236902
+test,USA_1049586,"Best train threshold, VH",1493,2361,629,257578
+test,USA_350244,"Best train threshold, VH",445,5698,840,255137
+test,USA_430764,"Best train threshold, VH",9184,7668,6255,239030
+test,USA_504150,"Best train threshold, VH",2092,10427,1170,248437
+test,USA_519181,"Best train threshold, VH",1101,7483,1051,252492
+test,USA_527077,"Best train threshold, VH",1023,17192,623,243289
+test,USA_595451,"Best train threshold, VH",15086,25407,5445,216198
+test,USA_66511,"Best train threshold, VH",367,2595,2360,256814
+test,USA_670826,"Best train threshold, VH",380,2558,2630,256564
+test,USA_67102,"Best train threshold, VH",7678,7878,1813,244722
+test,USA_758178,"Best train threshold, VH",610,8427,1007,252089
+test,USA_778194,"Best train threshold, VH",3161,11862,677,246370
+test,USA_905409,"Best train threshold, VH",41205,2919,3262,214713
+test,USA_933610,"Best train threshold, VH",2927,4593,896,253611
+bolivia,Bolivia_103757,U-Net,33452,6080,1910,46635
+bolivia,Bolivia_129334,U-Net,98310,8508,57757,72490
+bolivia,Bolivia_195474,U-Net,143,3633,1408,256151
+bolivia,Bolivia_23014,U-Net,7445,1564,335,173651
+bolivia,Bolivia_233925,U-Net,0,883,1,145410
+bolivia,Bolivia_242570,U-Net,8656,32934,18690,115227
+bolivia,Bolivia_290290,U-Net,17482,12776,2217,172158
+bolivia,Bolivia_294583,U-Net,14682,6316,326,109148
+bolivia,Bolivia_312675,U-Net,3348,1375,6227,147058
+bolivia,Bolivia_314919,U-Net,78989,14193,4689,90974
+bolivia,Bolivia_360519,U-Net,44,920,370,242344
+bolivia,Bolivia_379434,U-Net,5290,8827,5500,242527
+bolivia,Bolivia_432776,U-Net,35518,6820,36627,76432
+bolivia,Bolivia_60373,U-Net,11988,8457,492,178082
+bolivia,Bolivia_76104,U-Net,0,0,5,190960
+bolivia,Bolivia_103757,"Best train threshold, VH",22855,750,12507,51965
+bolivia,Bolivia_129334,"Best train threshold, VH",113623,3581,42444,77417
+bolivia,Bolivia_195474,"Best train threshold, VH",20,491,1531,259293
+bolivia,Bolivia_23014,"Best train threshold, VH",5026,1069,2754,174146
+bolivia,Bolivia_233925,"Best train threshold, VH",0,788,1,145505
+bolivia,Bolivia_242570,"Best train threshold, VH",13921,17250,13425,130911
+bolivia,Bolivia_290290,"Best train threshold, VH",8914,3146,10785,181788
+bolivia,Bolivia_294583,"Best train threshold, VH",8505,1357,6503,114107
+bolivia,Bolivia_312675,"Best train threshold, VH",2023,738,7552,147695
+bolivia,Bolivia_314919,"Best train threshold, VH",49152,3442,34526,101725
+bolivia,Bolivia_360519,"Best train threshold, VH",65,967,349,242297
+bolivia,Bolivia_379434,"Best train threshold, VH",1585,1557,9205,249797
+bolivia,Bolivia_432776,"Best train threshold, VH",36661,5081,35484,78171
+bolivia,Bolivia_60373,"Best train threshold, VH",5209,265,7271,186274
+bolivia,Bolivia_76104,"Best train threshold, VH",0,186,5,190774
+test_pakistan,Pakistan_1027214,U-Net,18127,7989,5743,127099
+test_pakistan,Pakistan_1036366,U-Net,14231,3510,8442,84197
+test_pakistan,Pakistan_132143,U-Net,0,1037,0,261107
+test_pakistan,Pakistan_167553,U-Net,203,9516,1255,236131
+test_pakistan,Pakistan_210595,U-Net,0,239,0,261905
+test_pakistan,Pakistan_211386,U-Net,2184,1316,4675,247230
+test_pakistan,Pakistan_246510,U-Net,4261,7396,6480,240680
+test_pakistan,Pakistan_246718,U-Net,10882,5554,2244,216598
+test_pakistan,Pakistan_336228,U-Net,0,13169,0,119302
+test_pakistan,Pakistan_35915,U-Net,45254,5269,7047,71663
+test_pakistan,Pakistan_366265,U-Net,0,1686,2,125603
+test_pakistan,Pakistan_401863,U-Net,923,433,2401,255088
+test_pakistan,Pakistan_43105,U-Net,4,14244,267,246427
+test_pakistan,Pakistan_474121,U-Net,7885,8486,1008,163410
+test_pakistan,Pakistan_528249,U-Net,0,1648,0,75334
+test_pakistan,Pakistan_548910,U-Net,95,277,3344,231980
+test_pakistan,Pakistan_65724,U-Net,0,25715,0,236428
+test_pakistan,Pakistan_664885,U-Net,2347,7772,36,62855
+test_pakistan,Pakistan_667363,U-Net,711,7263,508,154002
+test_pakistan,Pakistan_694942,U-Net,11436,1489,7045,171474
+test_pakistan,Pakistan_70625,U-Net,1269,17620,3398,239857
+test_pakistan,Pakistan_712873,U-Net,765,2098,551,116143
+test_pakistan,Pakistan_740461,U-Net,0,70172,0,141284
+test_pakistan,Pakistan_760290,U-Net,0,1246,0,232252
+test_pakistan,Pakistan_849790,U-Net,80118,10321,91790,75010
+test_pakistan,Pakistan_909806,U-Net,584,862,830,114011
+test_pakistan,Pakistan_94095,U-Net,47837,28231,5729,98773
+test_pakistan,Pakistan_9684,U-Net,596,417,600,111937
+test_pakistan,Pakistan_1027214,"Best train threshold, VH",15910,14534,7960,120554
+test_pakistan,Pakistan_1036366,"Best train threshold, VH",10928,3159,11745,84548
+test_pakistan,Pakistan_132143,"Best train threshold, VH",0,4218,0,257926
+test_pakistan,Pakistan_167553,"Best train threshold, VH",432,36812,1026,208835
+test_pakistan,Pakistan_210595,"Best train threshold, VH",0,14264,0,247880
+test_pakistan,Pakistan_211386,"Best train threshold, VH",2461,22845,4398,225701
+test_pakistan,Pakistan_246510,"Best train threshold, VH",6740,49667,4001,198409
+test_pakistan,Pakistan_246718,"Best train threshold, VH",8020,5342,5106,216810
+test_pakistan,Pakistan_336228,"Best train threshold, VH",0,8343,0,124128
+test_pakistan,Pakistan_35915,"Best train threshold, VH",43936,10088,8365,66844
+test_pakistan,Pakistan_366265,"Best train threshold, VH",0,11509,2,115780
+test_pakistan,Pakistan_401863,"Best train threshold, VH",2234,41471,1090,214050
+test_pakistan,Pakistan_43105,"Best train threshold, VH",17,30968,254,229703
+test_pakistan,Pakistan_474121,"Best train threshold, VH",6196,27020,2697,144876
+test_pakistan,Pakistan_528249,"Best train threshold, VH",0,2440,0,74542
+test_pakistan,Pakistan_548910,"Best train threshold, VH",776,6218,2663,226039
+test_pakistan,Pakistan_65724,"Best train threshold, VH",0,19560,0,242583
+test_pakistan,Pakistan_664885,"Best train threshold, VH",1925,9937,458,60690
+test_pakistan,Pakistan_667363,"Best train threshold, VH",734,17641,485,143624
+test_pakistan,Pakistan_694942,"Best train threshold, VH",15791,41868,2690,131095
+test_pakistan,Pakistan_70625,"Best train threshold, VH",2312,39290,2355,218187
+test_pakistan,Pakistan_712873,"Best train threshold, VH",404,1853,912,116388
+test_pakistan,Pakistan_740461,"Best train threshold, VH",0,48877,0,162579
+test_pakistan,Pakistan_760290,"Best train threshold, VH",0,47277,0,186221
+test_pakistan,Pakistan_849790,"Best train threshold, VH",29839,3173,142069,82158
+test_pakistan,Pakistan_909806,"Best train threshold, VH",246,300,1168,114573
+test_pakistan,Pakistan_94095,"Best train threshold, VH",42020,27442,11546,99562
+test_pakistan,Pakistan_9684,"Best train threshold, VH",440,1231,756,111123

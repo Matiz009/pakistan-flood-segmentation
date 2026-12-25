@@ -1,0 +1,673 @@
+{
+  "probability_cut": 0.795,
+  "rival": "Best train threshold, VH",
+  "valid_iou_again": 0.6893,
+  "sets": {
+    "test": {
+      "chips": 84,
+      "methods": {
+        "U-Net": {
+          "iou": 0.7109,
+          "f1": 0.831,
+          "precision": 0.8226,
+          "recall": 0.8396,
+          "tp": 1944604,
+          "fp": 419355,
+          "fn": 371507,
+          "tn": 16600569,
+          "iou_95": [
+            0.603,
+            0.789
+          ]
+        },
+        "Otsu, one threshold, VV": {
+          "iou": 0.3392,
+          "f1": 0.5066,
+          "precision": 0.3817,
+          "recall": 0.7529,
+          "tp": 1743818,
+          "fp": 2824812,
+          "fn": 572293,
+          "tn": 14195112,
+          "iou_95": [
+            0.243,
+            0.43
+          ]
+        },
+        "Otsu, per chip, VV": {
+          "iou": 0.2097,
+          "f1": 0.3467,
+          "precision": 0.2249,
+          "recall": 0.756,
+          "tp": 1750969,
+          "fp": 6033135,
+          "fn": 565142,
+          "tn": 10986789,
+          "iou_95": [
+            0.142,
+            0.285
+          ]
+        },
+        "Best train threshold, VV": {
+          "iou": 0.4991,
+          "f1": 0.6659,
+          "precision": 0.7944,
+          "recall": 0.5731,
+          "tp": 1327475,
+          "fp": 343558,
+          "fn": 988636,
+          "tn": 16676366,
+          "iou_95": [
+            0.358,
+            0.615
+          ]
+        },
+        "Otsu, one threshold, VH": {
+          "iou": 0.5202,
+          "f1": 0.6844,
+          "precision": 0.5824,
+          "recall": 0.8296,
+          "tp": 1921439,
+          "fp": 1377484,
+          "fn": 394672,
+          "tn": 15642440,
+          "iou_95": [
+            0.403,
+            0.615
+          ]
+        },
+        "Otsu, per chip, VH": {
+          "iou": 0.229,
+          "f1": 0.3727,
+          "precision": 0.2474,
+          "recall": 0.7545,
+          "tp": 1747483,
+          "fp": 5314593,
+          "fn": 568628,
+          "tn": 11705331,
+          "iou_95": [
+            0.159,
+            0.305
+          ]
+        },
+        "Best train threshold, VH": {
+          "iou": 0.5805,
+          "f1": 0.7345,
+          "precision": 0.7838,
+          "recall": 0.6911,
+          "tp": 1600636,
+          "fp": 441397,
+          "fn": 715475,
+          "tn": 16578527,
+          "iou_95": [
+            0.476,
+            0.655
+          ]
+        }
+      },
+      "unet_minus_rival_iou_95": [
+        0.093,
+        0.176
+      ]
+    },
+    "bolivia": {
+      "chips": 15,
+      "methods": {
+        "U-Net": {
+          "iou": 0.558,
+          "f1": 0.7163,
+          "precision": 0.7357,
+          "recall": 0.6978,
+          "tp": 315347,
+          "fp": 113286,
+          "fn": 136554,
+          "tn": 2259247,
+          "iou_95": [
+            0.394,
+            0.686
+          ]
+        },
+        "Otsu, one threshold, VV": {
+          "iou": 0.5886,
+          "f1": 0.7411,
+          "precision": 0.6581,
+          "recall": 0.848,
+          "tp": 383204,
+          "fp": 199095,
+          "fn": 68697,
+          "tn": 2173438,
+          "iou_95": [
+            0.37,
+            0.718
+          ]
+        },
+        "Otsu, per chip, VV": {
+          "iou": 0.3475,
+          "f1": 0.5158,
+          "precision": 0.3721,
+          "recall": 0.8403,
+          "tp": 379744,
+          "fp": 640763,
+          "fn": 72157,
+          "tn": 1731770,
+          "iou_95": [
+            0.149,
+            0.547
+          ]
+        },
+        "Best train threshold, VV": {
+          "iou": 0.4457,
+          "f1": 0.6166,
+          "precision": 0.879,
+          "recall": 0.4748,
+          "tp": 214566,
+          "fp": 29531,
+          "fn": 237335,
+          "tn": 2343002,
+          "iou_95": [
+            0.359,
+            0.503
+          ]
+        },
+        "Otsu, one threshold, VH": {
+          "iou": 0.6637,
+          "f1": 0.7979,
+          "precision": 0.7709,
+          "recall": 0.8268,
+          "tp": 373619,
+          "fp": 111004,
+          "fn": 78282,
+          "tn": 2261529,
+          "iou_95": [
+            0.473,
+            0.779
+          ]
+        },
+        "Otsu, per chip, VH": {
+          "iou": 0.3806,
+          "f1": 0.5514,
+          "precision": 0.403,
+          "recall": 0.8726,
+          "tp": 394312,
+          "fp": 584044,
+          "fn": 57589,
+          "tn": 1788489,
+          "iou_95": [
+            0.17,
+            0.586
+          ]
+        },
+        "Best train threshold, VH": {
+          "iou": 0.5432,
+          "f1": 0.704,
+          "precision": 0.8681,
+          "recall": 0.5921,
+          "tp": 267559,
+          "fp": 40668,
+          "fn": 184342,
+          "tn": 2331865,
+          "iou_95": [
+            0.39,
+            0.637
+          ]
+        }
+      },
+      "unet_minus_rival_iou_95": [
+        -0.085,
+        0.166
+      ]
+    },
+    "test_pakistan": {
+      "chips": 28,
+      "methods": {
+        "U-Net": {
+          "iou": 0.3795,
+          "f1": 0.5502,
+          "precision": 0.4948,
+          "recall": 0.6195,
+          "tp": 249712,
+          "fp": 254975,
+          "fn": 153395,
+          "tn": 4717780,
+          "iou_95": [
+            0.212,
+            0.498
+          ]
+        },
+        "Otsu, one threshold, VV": {
+          "iou": 0.1494,
+          "f1": 0.26,
+          "precision": 0.1661,
+          "recall": 0.5977,
+          "tp": 240952,
+          "fp": 1209451,
+          "fn": 162155,
+          "tn": 3763304,
+          "iou_95": [
+            0.073,
+            0.229
+          ]
+        },
+        "Otsu, per chip, VV": {
+          "iou": 0.1103,
+          "f1": 0.1987,
+          "precision": 0.1175,
+          "recall": 0.6423,
+          "tp": 258912,
+          "fp": 1944062,
+          "fn": 144195,
+          "tn": 3028693,
+          "iou_95": [
+            0.048,
+            0.187
+          ]
+        },
+        "Best train threshold, VV": {
+          "iou": 0.239,
+          "f1": 0.3859,
+          "precision": 0.3944,
+          "recall": 0.3777,
+          "tp": 152256,
+          "fp": 233822,
+          "fn": 250851,
+          "tn": 4738933,
+          "iou_95": [
+            0.124,
+            0.385
+          ]
+        },
+        "Otsu, one threshold, VH": {
+          "iou": 0.1569,
+          "f1": 0.2713,
+          "precision": 0.1733,
+          "recall": 0.6243,
+          "tp": 251647,
+          "fp": 1200638,
+          "fn": 151460,
+          "tn": 3772117,
+          "iou_95": [
+            0.075,
+            0.239
+          ]
+        },
+        "Otsu, per chip, VH": {
+          "iou": 0.1293,
+          "f1": 0.229,
+          "precision": 0.1389,
+          "recall": 0.6506,
+          "tp": 262281,
+          "fp": 1625416,
+          "fn": 140826,
+          "tn": 3347339,
+          "iou_95": [
+            0.058,
+            0.21
+          ]
+        },
+        "Best train threshold, VH": {
+          "iou": 0.2013,
+          "f1": 0.3352,
+          "precision": 0.259,
+          "recall": 0.4747,
+          "tp": 191361,
+          "fp": 547347,
+          "fn": 211746,
+          "tn": 4425408,
+          "iou_95": [
+            0.106,
+            0.306
+          ]
+        }
+      },
+      "unet_minus_rival_iou_95": [
+        0.077,
+        0.245
+      ]
+    }
+  },
+  "pakistan_minus_test_iou": -0.331,
+  "pakistan_minus_test_iou_95": [
+    -0.515,
+    -0.17
+  ],
+  "events": {
+    "Ghana": {
+      "set": "test",
+      "chips": 11,
+      "unet": {
+        "iou": 0.6082,
+        "f1": 0.7564,
+        "precision": 0.8799,
+        "recall": 0.6633,
+        "tp": 113601,
+        "fp": 15502,
+        "fn": 57668,
+        "tn": 1947086
+      },
+      "rival": {
+        "iou": 0.4555,
+        "f1": 0.6259,
+        "precision": 0.833,
+        "recall": 0.5012,
+        "tp": 85843,
+        "fp": 17207,
+        "fn": 85426,
+        "tn": 1945381
+      }
+    },
+    "India": {
+      "set": "test",
+      "chips": 14,
+      "unet": {
+        "iou": 0.6613,
+        "f1": 0.7961,
+        "precision": 0.8297,
+        "recall": 0.7652,
+        "tp": 525281,
+        "fp": 107811,
+        "fn": 161226,
+        "tn": 2429850
+      },
+      "rival": {
+        "iou": 0.5982,
+        "f1": 0.7486,
+        "precision": 0.8695,
+        "recall": 0.6572,
+        "tp": 451141,
+        "fp": 67705,
+        "fn": 235366,
+        "tn": 2469956
+      }
+    },
+    "Mekong": {
+      "set": "test",
+      "chips": 6,
+      "unet": {
+        "iou": 0.8326,
+        "f1": 0.9086,
+        "precision": 0.8633,
+        "recall": 0.959,
+        "tp": 201692,
+        "fp": 31938,
+        "fn": 8617,
+        "tn": 1210973
+      },
+      "rival": {
+        "iou": 0.7265,
+        "f1": 0.8416,
+        "precision": 0.9576,
+        "recall": 0.7506,
+        "tp": 157866,
+        "fp": 6992,
+        "fn": 52443,
+        "tn": 1235919
+      }
+    },
+    "Nigeria": {
+      "set": "test",
+      "chips": 4,
+      "unet": {
+        "iou": 0.8842,
+        "f1": 0.9385,
+        "precision": 0.9045,
+        "recall": 0.9752,
+        "tp": 119236,
+        "fp": 12588,
+        "fn": 3032,
+        "tn": 602619
+      },
+      "rival": {
+        "iou": 0.715,
+        "f1": 0.8339,
+        "precision": 0.8988,
+        "recall": 0.7777,
+        "tp": 95082,
+        "fp": 10705,
+        "fn": 27186,
+        "tn": 604502
+      }
+    },
+    "Paraguay": {
+      "set": "test",
+      "chips": 14,
+      "unet": {
+        "iou": 0.6602,
+        "f1": 0.7953,
+        "precision": 0.7523,
+        "recall": 0.8435,
+        "tp": 161186,
+        "fp": 53072,
+        "fn": 29904,
+        "tn": 3011256
+      },
+      "rival": {
+        "iou": 0.4649,
+        "f1": 0.6347,
+        "precision": 0.5755,
+        "recall": 0.7074,
+        "tp": 135181,
+        "fp": 99711,
+        "fn": 55909,
+        "tn": 2964617
+      }
+    },
+    "Somalia": {
+      "set": "test",
+      "chips": 6,
+      "unet": {
+        "iou": 0.5932,
+        "f1": 0.7447,
+        "precision": 0.7521,
+        "recall": 0.7374,
+        "tp": 63907,
+        "fp": 21070,
+        "fn": 22757,
+        "tn": 1218944
+      },
+      "rival": {
+        "iou": 0.2585,
+        "f1": 0.4108,
+        "precision": 0.4468,
+        "recall": 0.3801,
+        "tp": 32940,
+        "fp": 40780,
+        "fn": 53724,
+        "tn": 1199234
+      }
+    },
+    "Spain": {
+      "set": "test",
+      "chips": 6,
+      "unet": {
+        "iou": 0.7335,
+        "f1": 0.8463,
+        "precision": 0.8087,
+        "recall": 0.8874,
+        "tp": 312708,
+        "fp": 73948,
+        "fn": 39659,
+        "tn": 1055398
+      },
+      "rival": {
+        "iou": 0.6407,
+        "f1": 0.781,
+        "precision": 0.8378,
+        "recall": 0.7315,
+        "tp": 257742,
+        "fp": 49908,
+        "fn": 94625,
+        "tn": 1079438
+      }
+    },
+    "Sri-Lanka": {
+      "set": "test",
+      "chips": 9,
+      "unet": {
+        "iou": 0.8181,
+        "f1": 0.9,
+        "precision": 0.8548,
+        "recall": 0.9502,
+        "tp": 361296,
+        "fp": 61379,
+        "fn": 18931,
+        "tn": 1612378
+      },
+      "rival": {
+        "iou": 0.7243,
+        "f1": 0.8401,
+        "precision": 0.9049,
+        "recall": 0.784,
+        "tp": 298089,
+        "fp": 31321,
+        "fn": 82138,
+        "tn": 1642436
+      }
+    },
+    "USA": {
+      "set": "test",
+      "chips": 14,
+      "unet": {
+        "iou": 0.5443,
+        "f1": 0.7049,
+        "precision": 0.6708,
+        "recall": 0.7425,
+        "tp": 85697,
+        "fp": 42047,
+        "fn": 29713,
+        "tn": 3512065
+      },
+      "rival": {
+        "iou": 0.3732,
+        "f1": 0.5435,
+        "precision": 0.4256,
+        "recall": 0.7517,
+        "tp": 86752,
+        "fp": 117068,
+        "fn": 28658,
+        "tn": 3437044
+      }
+    },
+    "Bolivia": {
+      "set": "bolivia",
+      "chips": 15,
+      "unet": {
+        "iou": 0.558,
+        "f1": 0.7163,
+        "precision": 0.7357,
+        "recall": 0.6978,
+        "tp": 315347,
+        "fp": 113286,
+        "fn": 136554,
+        "tn": 2259247
+      },
+      "rival": {
+        "iou": 0.5432,
+        "f1": 0.704,
+        "precision": 0.8681,
+        "recall": 0.5921,
+        "tp": 267559,
+        "fp": 40668,
+        "fn": 184342,
+        "tn": 2331865
+      }
+    },
+    "Pakistan": {
+      "set": "test_pakistan",
+      "chips": 28,
+      "unet": {
+        "iou": 0.3795,
+        "f1": 0.5502,
+        "precision": 0.4948,
+        "recall": 0.6195,
+        "tp": 249712,
+        "fp": 254975,
+        "fn": 153395,
+        "tn": 4717780
+      },
+      "rival": {
+        "iou": 0.2013,
+        "f1": 0.3352,
+        "precision": 0.259,
+        "recall": 0.4747,
+        "tp": 191361,
+        "fp": 547347,
+        "fn": 211746,
+        "tn": 4425408
+      }
+    }
+  },
+  "water_found": {
+    "dark water": {
+      "test": {
+        "recall": 0.9611,
+        "pixels": 1482693
+      },
+      "bolivia": {
+        "recall": 0.7824,
+        "pixels": 295515
+      },
+      "test_pakistan": {
+        "recall": 0.901,
+        "pixels": 192399
+      }
+    },
+    "bright water": {
+      "test": {
+        "recall": 0.6235,
+        "pixels": 833418
+      },
+      "bolivia": {
+        "recall": 0.5381,
+        "pixels": 156386
+      },
+      "test_pakistan": {
+        "recall": 0.3624,
+        "pixels": 210708
+      }
+    },
+    "permanent water": {
+      "test": {
+        "recall": 0.9946,
+        "pixels": 895834
+      },
+      "bolivia": {
+        "recall": 0.9906,
+        "pixels": 29951
+      },
+      "test_pakistan": {
+        "recall": 0.9326,
+        "pixels": 76114
+      }
+    },
+    "flood water": {
+      "test": {
+        "recall": 0.7418,
+        "pixels": 1420277
+      },
+      "bolivia": {
+        "recall": 0.677,
+        "pixels": 421950
+      },
+      "test_pakistan": {
+        "recall": 0.5466,
+        "pixels": 326993
+      }
+    }
+  },
+  "check_best_cut_on_test_labels": {
+    "test": {
+      "cut": 0.85,
+      "iou": 0.7132
+    },
+    "bolivia": {
+      "cut": 0.715,
+      "iou": 0.5611
+    },
+    "test_pakistan": {
+      "cut": 0.85,
+      "iou": 0.3833
+    }
+  },
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130"
+}
